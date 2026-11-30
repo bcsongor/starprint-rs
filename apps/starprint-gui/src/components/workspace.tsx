@@ -81,6 +81,7 @@ export function Workspace({ server, embedded, settings, onSettings }: Props) {
   const { reachable, version, profiles, schedules, fax, status, refresh } =
     useServer(api);
   const {
+    today,
     workflow,
     setWorkflow,
     jobs,
@@ -326,6 +327,7 @@ export function Workspace({ server, embedded, settings, onSettings }: Props) {
           {workflow === "task-card" ? (
             <TaskCardForm
               card={jobs["task-card"]}
+              today={today}
               onChange={(card) => put({ kind: "task-card", ...card })}
               onSubmit={print}
             />
