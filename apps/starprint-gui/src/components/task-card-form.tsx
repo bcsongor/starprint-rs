@@ -10,12 +10,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { useToday } from "@/hooks/use-today";
 import type { TaskCard } from "@/lib/api";
 import { toIso } from "@/lib/date";
 
 interface Props {
   card: TaskCard;
+  /** Today's date, as `card.due` writes it. */
+  today: string;
   onChange: (card: TaskCard) => void;
   /** Called on Ctrl/Cmd+Enter in the task field. */
   onSubmit: () => void;
@@ -27,18 +28,18 @@ function toDate(due: string | null): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-export function TaskCardForm({ card, onChange, onSubmit }: Props) {
+export function TaskCardForm({ card, today, onChange, onSubmit }: Props) {
   const set = <K extends keyof TaskCard>(key: K, value: TaskCard[K]) =>
     onChange({ ...card, [key]: value });
   const setDate = (date: Date | undefined) =>
     set("due", date ? toIso(date) : null);
 
-  const today = parseISO(useToday());
+  const day = parseISO(today);
   const selected = toDate(card.due);
-  const dayAfter = addDays(today, 2);
+  const dayAfter = addDays(day, 2);
   const shortcuts: [string, Date][] = [
-    ["Today", today],
-    ["Tomorrow", addDays(today, 1)],
+    ["Today", day],
+    ["Tomorrow", addDays(day, 1)],
     [format(dayAfter, "EEEE"), dayAfter],
   ];
 
@@ -79,7 +80,9 @@ export function TaskCardForm({ card, onChange, onSubmit }: Props) {
               )}
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
+              {/* Keyed, since it only picks its month when it mounts. */}
               <Calendar
+                key={today}
                 selected={selected}
                 defaultMonth={selected}
                 onSelect={setDate}

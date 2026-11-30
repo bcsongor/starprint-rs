@@ -63,6 +63,7 @@ export function useJobForm() {
   };
 
   return {
+    today,
     workflow,
     setWorkflow,
     jobs,
