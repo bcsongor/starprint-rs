@@ -10,7 +10,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useToday } from "@/hooks/use-today";
 import type { TaskCard } from "@/lib/api";
+import { toIso } from "@/lib/date";
 
 interface Props {
   card: TaskCard;
@@ -18,8 +20,6 @@ interface Props {
   /** Called on Ctrl/Cmd+Enter in the task field. */
   onSubmit: () => void;
 }
-
-const ISO = "yyyy-MM-dd";
 
 function toDate(due: string | null): Date | undefined {
   if (!due) return undefined;
@@ -31,9 +31,9 @@ export function TaskCardForm({ card, onChange, onSubmit }: Props) {
   const set = <K extends keyof TaskCard>(key: K, value: TaskCard[K]) =>
     onChange({ ...card, [key]: value });
   const setDate = (date: Date | undefined) =>
-    set("due", date ? format(date, ISO) : null);
+    set("due", date ? toIso(date) : null);
 
-  const today = new Date();
+  const today = parseISO(useToday());
   const selected = toDate(card.due);
   const dayAfter = addDays(today, 2);
   const shortcuts: [string, Date][] = [
@@ -88,7 +88,7 @@ export function TaskCardForm({ card, onChange, onSubmit }: Props) {
             </PopoverContent>
           </Popover>
           {shortcuts.map(([label, date]) => {
-            const active = format(date, ISO) === card.due;
+            const active = toIso(date) === card.due;
             return (
               <Button
                 key={label}

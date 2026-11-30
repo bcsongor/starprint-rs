@@ -98,6 +98,8 @@ A Cargo workspace. `crates/starprint` is the library and default member,
   `usesRemote` in `src/lib/settings.ts` is the one place that says so.
   The forms' state is `use-job-form`'s, a job of every kind so each
   tab keeps what was typed, and `job-preview` picks a kind's pane.
+  A task card is due today until its date is picked or cleared, and
+  `use-today` moves that on at midnight.
   The text form is a TipTap editor whose marks are the job's styles,
   so a style applies to the selection, or with none to what is typed
   next, and each paragraph is a printed line. `src/lib/runs.ts` turns
