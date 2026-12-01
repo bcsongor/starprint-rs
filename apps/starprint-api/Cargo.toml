@@ -13,7 +13,7 @@ publish = false
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "multipart", "tokio"] }
 # The scheduler's clock and a scheduled task card's due date.
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
-croner = "4"
+croner = "5"
 # The platform's configuration directory, for the default data directory.
 dirs = "7"
 # The decoded picture a job or preview is built from.
