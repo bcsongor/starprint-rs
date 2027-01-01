@@ -20,7 +20,7 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 # The addresses the server may listen on.
-if-addrs = "0.15"
+if-addrs = "0.16"
 # The server the app is a client of, run in-process.
 starprint-api = { path = "../../starprint-api" }
 tauri = { version = "2", features = [] }
@@ -33,7 +33,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [target.'cfg(windows)'.dependencies]
 # Paints the title bar in the app's own colour (DwmSetWindowAttribute).
-windows-sys = { version = "0.61", features = ["Win32_Graphics_Dwm"] }
+windows-sys = { version = "0.101", features = ["Win32_Graphics_Dwm"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # Asks for the dark theme and styles the title bar GTK draws. The
